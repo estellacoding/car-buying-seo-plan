@@ -55,9 +55,18 @@
     [role="tabpanel"] { scroll-margin-top: 4.3rem; }
     [hidden] { display: none !important; }
     .section-head { padding-bottom: .7rem; border-bottom: 2px solid var(--line); margin-bottom: 1.05rem; }
+    .strategy-summary { max-width: 55rem; margin-bottom: 1.5rem; line-height: 1.85; }
+    .strategy-summary p + p { margin-top: .7rem; }
+    .strategy-subheading { margin-bottom: .65rem; color: var(--navy); font-size: 1.1rem; }
+    .opportunities { font-size: .94rem; }
+    .opportunities .keyword-col { width: 22%; }
+    .opportunities .metric-col { width: 13%; }
+    .opportunities thead th { background: var(--blue); color: white; }
+    .opportunities tbody th { font-weight: 650; color: var(--navy); }
+    .opportunities .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .clusters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
-    .cluster, .plan-table-wrap, .map-box { background: var(--paper); border: 1px solid var(--line); border-radius: .75rem; }
-    .cluster, .plan-table-wrap { overflow: hidden; }
+    .cluster, .plan-table-wrap, .map-box, .opportunity-wrap { background: var(--paper); border: 1px solid var(--line); border-radius: .75rem; }
+    .cluster, .plan-table-wrap, .opportunity-wrap { overflow: hidden; }
     .cluster-head { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; padding: .75rem 1rem; color: white; background: var(--blue); }
     .cluster.auction .cluster-head { background: var(--green); }
     .cluster-head h3 { font-size: 1.05rem; line-height: 1.5; }
@@ -136,6 +145,17 @@
       .masthead { padding-block: 1.25rem; }
       .tabs { gap: .2rem; }
       .tabs a { min-height: 3rem; padding: .6rem .45rem; font-size: .87rem; }
+      .opportunity-wrap { background: transparent; border: 0; overflow: visible; }
+      .opportunities, .opportunities tbody { display: block; }
+      .opportunities colgroup { display: none; }
+      .opportunities thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .opportunities tbody { display: grid; gap: .65rem; }
+      .opportunities tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; padding: .7rem .85rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--paper); }
+      .opportunities tbody th, .opportunities tbody td { display: block; padding: 0; border: 0; text-align: left; }
+      .opportunities tbody th, .opportunities tbody td:last-child { grid-column: 1 / -1; }
+      .opportunities tbody th { font-size: 1rem; }
+      .opportunities td::before { content: attr(data-label); display: block; color: var(--muted); font-size: .8rem; }
+      .opportunities td:last-child::before { display: inline; margin-right: .55em; }
       main { padding-block: 1.1rem 1.5rem; }
       .cluster-head { padding-inline: .75rem; }
       .keywords { font-size: .89rem; }
@@ -151,6 +171,11 @@
       .tail-list { display: grid; grid-template-rows: repeat(7, 1fr); width: auto; gap: .45rem; }
       .tail-list li { display: grid; place-items: center; padding: .32rem .15rem; font-size: .86rem; }
     }
+    @media (max-width: 26rem) {
+      .tabs { display: grid; grid-template-columns: max-content max-content minmax(0, 1fr); gap: .125rem; }
+      .tabs a { padding-inline: .25rem; text-align: center; line-height: 1.35; }
+      #plan-tab span { word-break: keep-all; }
+    }
   </style>
 </head>
 <body>
@@ -159,13 +184,60 @@
   </header>
   <nav class="navigation" aria-label="報告導覽">
     <div class="wrap tabs" role="tablist" aria-label="規劃分頁">
-      <a id="keywords-tab" href="#keyword-map" role="tab" aria-selected="true" aria-controls="keyword-map">規劃關鍵字</a>
-      <a id="plan-tab" href="#article-plan" role="tab" aria-selected="false" aria-controls="article-plan">買中古車注意事項｜文章規劃</a>
+      <a id="strategy-tab" href="#keyword-strategy" role="tab" aria-selected="true" aria-controls="keyword-strategy">關鍵字策略</a>
+      <a id="keywords-tab" href="#keyword-map" role="tab" aria-selected="false" aria-controls="keyword-map">建議關鍵字</a>
+      <a id="plan-tab" href="#article-plan" role="tab" aria-selected="false" aria-controls="article-plan"><span>買中古車注意事項<wbr>｜文章規劃</span></a>
     </div>
   </nav>
   <main class="wrap">
+    <section id="keyword-strategy" role="tabpanel" aria-labelledby="strategy-tab" tabindex="0">
+      <h2 class="section-head">關鍵字策略</h2>
+      <div class="strategy-summary">
+        <p>本案的自然搜尋策略不建議一開始直接硬攻「二手車」「中古車」這類超大核心字。這些字搜尋量高，但搜尋結果已被大型中古車平台、認證車商與交易平台佔據，新站若直接競爭，前期成本高、發酵時間長。</p>
+        <p>較適合的做法是先用「買車注意事項、買中古車注意事項、代標車、領牌車、試乘車、汽車天書、天書價、車貸試算」等問題型、知識型與決策型關鍵字切入。這些字雖然單字搜尋量較小，但更接近使用者在買車前的疑慮，也更適合導向「報名講座」或「加入 LINE 諮詢」。</p>
+      </div>
+      <h3 class="strategy-subheading" id="opportunities-heading">關鍵字機會判斷</h3>
+      <div class="opportunity-wrap">
+        <table class="opportunities" aria-labelledby="opportunities-heading">
+          <colgroup><col class="keyword-col"><col class="metric-col" span="3"><col></colgroup>
+          <thead><tr><th scope="col">關鍵字</th><th scope="col" class="num">月搜尋量</th><th scope="col" class="num">SEO 難度</th><th scope="col" class="num">CPC</th><th scope="col">建議用途</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">二手車</th><td class="num" data-label="月搜尋量">74,000</td><td class="num" data-label="SEO 難度">69</td><td class="num" data-label="CPC">0.08</td><td data-label="建議用途">長期核心主題，不建議首波主攻</td></tr>
+            <tr><th scope="row">中古車</th><td class="num" data-label="月搜尋量">49,500</td><td class="num" data-label="SEO 難度">61</td><td class="num" data-label="CPC">0.08</td><td data-label="建議用途">長期核心主題，不建議首波主攻</td></tr>
+            <tr><th scope="row">車貸試算</th><td class="num" data-label="月搜尋量">18,100</td><td class="num" data-label="SEO 難度">47</td><td class="num" data-label="CPC">1.455</td><td data-label="建議用途">高量決策字，可做工具型文章或試算教學</td></tr>
+            <tr><th scope="row">中古車買賣</th><td class="num" data-label="月搜尋量">6,600</td><td class="num" data-label="SEO 難度">51</td><td class="num" data-label="CPC">0.24</td><td data-label="建議用途">分類頁或長期主題頁</td></tr>
+            <tr><th scope="row">汽車貸款</th><td class="num" data-label="月搜尋量">3,600</td><td class="num" data-label="SEO 難度">55</td><td class="num" data-label="CPC">5.94</td><td data-label="建議用途">長期高商業意圖字</td></tr>
+            <tr><th scope="row">中古車估價</th><td class="num" data-label="月搜尋量">2,400</td><td class="num" data-label="SEO 難度">50</td><td class="num" data-label="CPC">0.65</td><td data-label="建議用途">搭配天書價與行情判斷</td></tr>
+            <tr><th scope="row">中古車行情</th><td class="num" data-label="月搜尋量">2,400</td><td class="num" data-label="SEO 難度">47</td><td class="num" data-label="CPC">0.23</td><td data-label="建議用途">行情判斷與買車前檢查</td></tr>
+            <tr><th scope="row">法拍車</th><td class="num" data-label="月搜尋量">1,900</td><td class="num" data-label="SEO 難度">33</td><td class="num" data-label="CPC">0.215</td><td data-label="建議用途">風險與適合對象解析</td></tr>
+            <tr><th scope="row">二手車推薦</th><td class="num" data-label="月搜尋量">1,900</td><td class="num" data-label="SEO 難度">47</td><td class="num" data-label="CPC">0.17</td><td data-label="建議用途">比較型內容，競爭偏高</td></tr>
+            <tr><th scope="row">汽車天書</th><td class="num" data-label="月搜尋量">880</td><td class="num" data-label="SEO 難度">35</td><td class="num" data-label="CPC">0.35</td><td data-label="建議用途">教育型內容，與估價/折舊連動</td></tr>
+            <tr><th scope="row">二手車買賣</th><td class="num" data-label="月搜尋量">720</td><td class="num" data-label="SEO 難度">50</td><td class="num" data-label="CPC">0.61</td><td data-label="建議用途">交易流程與風險文章</td></tr>
+            <tr><th scope="row">領牌車</th><td class="num" data-label="月搜尋量">720</td><td class="num" data-label="SEO 難度">32</td><td class="num" data-label="CPC">0.325</td><td data-label="建議用途">低難度、高教育價值，適合首波</td></tr>
+            <tr><th scope="row">買二手車</th><td class="num" data-label="月搜尋量">590</td><td class="num" data-label="SEO 難度">47</td><td class="num" data-label="CPC">0.14</td><td data-label="建議用途">新手購車指南</td></tr>
+            <tr><th scope="row">二手車貸款</th><td class="num" data-label="月搜尋量">590</td><td class="num" data-label="SEO 難度">47</td><td class="num" data-label="CPC">2.945</td><td data-label="建議用途">高商業意圖，適合風險教育</td></tr>
+            <tr><th scope="row">中古車推薦</th><td class="num" data-label="月搜尋量">480</td><td class="num" data-label="SEO 難度">48</td><td class="num" data-label="CPC">0.155</td><td data-label="建議用途">比較型內容</td></tr>
+            <tr><th scope="row">中古車貸款</th><td class="num" data-label="月搜尋量">480</td><td class="num" data-label="SEO 難度">50</td><td class="num" data-label="CPC">3.38</td><td data-label="建議用途">高商業意圖，適合風險教育</td></tr>
+            <tr><th scope="row">買中古車</th><td class="num" data-label="月搜尋量">390</td><td class="num" data-label="SEO 難度">48</td><td class="num" data-label="CPC">0.135</td><td data-label="建議用途">新手購車指南</td></tr>
+            <tr><th scope="row">買車注意事項</th><td class="num" data-label="月搜尋量">390</td><td class="num" data-label="SEO 難度">34</td><td class="num" data-label="CPC">0.10</td><td data-label="建議用途">首波推薦，容易轉成講座需求</td></tr>
+            <tr><th scope="row">買中古車注意事項</th><td class="num" data-label="月搜尋量">320</td><td class="num" data-label="SEO 難度">39</td><td class="num" data-label="CPC">0.035</td><td data-label="建議用途">首波推薦，搜尋意圖精準</td></tr>
+            <tr><th scope="row">試乘車</th><td class="num" data-label="月搜尋量">140</td><td class="num" data-label="SEO 難度">37</td><td class="num" data-label="CPC">1.41</td><td data-label="建議用途">講接近新車車況</td></tr>
+            <tr><th scope="row">代標車</th><td class="num" data-label="月搜尋量">110</td><td class="num" data-label="SEO 難度">34</td><td class="num" data-label="CPC">0.275</td><td data-label="建議用途">量小但意圖精準，建議建立專門頁</td></tr>
+            <tr><th scope="row">掛牌車</th><td class="num" data-label="月搜尋量">110</td><td class="num" data-label="SEO 難度">33</td><td class="num" data-label="CPC">0.21</td><td data-label="建議用途">與領牌車、試乘車做比較</td></tr>
+            <tr><th scope="row">天書價</th><td class="num" data-label="月搜尋量">90</td><td class="num" data-label="SEO 難度">36</td><td class="num" data-label="CPC">0.67</td><td data-label="建議用途">與汽車天書、中古車估價串連</td></tr>
+            <tr><th scope="row">車輛拍賣</th><td class="num" data-label="月搜尋量">70</td><td class="num" data-label="SEO 難度">36</td><td class="num" data-label="CPC">0.35</td><td data-label="建議用途">代標車延伸字</td></tr>
+            <tr><th scope="row">中古車注意事項</th><td class="num" data-label="月搜尋量">40</td><td class="num" data-label="SEO 難度">41</td><td class="num" data-label="CPC">0.035</td><td data-label="建議用途">併入買中古車注意事項主文</td></tr>
+            <tr><th scope="row">新車折舊</th><td class="num" data-label="月搜尋量">30</td><td class="num" data-label="SEO 難度">33</td><td class="num" data-label="CPC">0</td><td data-label="建議用途">廣告與講座切角</td></tr>
+            <tr><th scope="row">買車教學</th><td class="num" data-label="月搜尋量">10</td><td class="num" data-label="SEO 難度">31</td><td class="num" data-label="CPC">0</td><td data-label="建議用途">報名頁、講座說明、FAQ</td></tr>
+            <tr><th scope="row">中古車教學</th><td class="num" data-label="月搜尋量">0</td><td class="num" data-label="SEO 難度">30</td><td class="num" data-label="CPC">0</td><td data-label="建議用途">報名頁補充用語</td></tr>
+            <tr><th scope="row">二手車教學</th><td class="num" data-label="月搜尋量">0</td><td class="num" data-label="SEO 難度">30</td><td class="num" data-label="CPC">0</td><td data-label="建議用途">報名頁補充用語</td></tr>
+            <tr><th scope="row">買車講座</th><td class="num" data-label="月搜尋量">0</td><td class="num" data-label="SEO 難度">30</td><td class="num" data-label="CPC">0</td><td data-label="建議用途">CTA 與活動頁用語</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
     <section id="keyword-map" role="tabpanel" aria-labelledby="keywords-tab" tabindex="0">
-      <h2 class="section-head">規劃關鍵字</h2>
+      <h2 class="section-head">建議關鍵字</h2>
       <div class="clusters">
         <section class="cluster checklist" aria-labelledby="checklist-heading">
           <div class="cluster-head"><h3 id="checklist-heading">買中古車注意事項</h3><span>核心 1＋長尾 14</span></div>
