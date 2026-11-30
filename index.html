@@ -55,8 +55,6 @@
     [role="tabpanel"] { scroll-margin-top: 4.3rem; }
     [hidden] { display: none !important; }
     .section-head { padding-bottom: .7rem; border-bottom: 2px solid var(--line); margin-bottom: 1.05rem; }
-    .goal-summary { margin: -.25rem 0 1.35rem; color: var(--muted); font-size: .94rem; }
-    .goal-summary strong { margin-inline-end: .7em; color: var(--navy); }
     .clusters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
     .cluster, .plan-table-wrap, .map-box { background: var(--paper); border: 1px solid var(--line); border-radius: .75rem; }
     .cluster, .plan-table-wrap { overflow: hidden; }
@@ -117,7 +115,6 @@
     .outline-list { margin: 0; padding-left: 1.15em; }
     .outline-list li + li { margin-top: .15em; }
     .month { display: inline-block; padding: .12rem .55rem; color: #425570; background: #e9eef5; border-radius: .8rem; white-space: nowrap; font-size: .84rem; }
-    footer { padding: 1rem 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
     @media (max-width: 59rem) {
       .wrap { width: min(100% - 2.5rem, 46rem); }
       .clusters { grid-template-columns: 1fr; }
@@ -139,8 +136,6 @@
       .tabs { gap: .2rem; }
       .tabs a { min-height: 3rem; padding: .6rem .45rem; font-size: .87rem; }
       main { padding-block: 1.1rem 1.5rem; }
-      .goal-summary { font-size: .88rem; }
-      .goal-summary strong { display: block; }
       .cluster-head { padding-inline: .75rem; }
       .keywords { font-size: .89rem; }
       .keywords th, .keywords td { padding: .55rem .4rem; }
@@ -170,7 +165,6 @@
   <main class="wrap">
     <section id="keyword-map" role="tabpanel" aria-labelledby="keywords-tab" tabindex="0">
       <h2 class="section-head">30 組定案關鍵字地圖</h2>
-      <p class="goal-summary"><strong>購車教學品牌的轉換目標</strong>引導讀者報名線上購車講座。</p>
       <div class="clusters">
         <section class="cluster checklist" aria-labelledby="checklist-heading">
           <div class="cluster-head"><h3 id="checklist-heading">買中古車注意事項</h3><span>核心 1＋長尾 14</span></div>
@@ -244,7 +238,7 @@
             <path d="M500 220 L730 369"/>
             <path class="goal-line" d="M500 220 V38"/>
           </svg>
-          <div class="diagram-goal"><small>購車教學品牌的轉換目標</small><strong>線上講座報名</strong></div>
+          <div class="diagram-goal"><small>Lead</small><strong>線上講座報名</strong></div>
           <div class="diagram-core"><small>核心字</small><strong>買中古車注意事項</strong></div>
           <ul class="tail-list tail-left" aria-label="長尾關鍵字">
             <li>買中古車流程</li>
@@ -419,7 +413,6 @@
       </div>
     </section>
   </main>
-  <footer><div class="wrap">月搜尋量為台灣繁體中文市場的推估值。文章上線後，可用 Google Search Console 追蹤實際曝光與點擊。</div></footer>
   <script>
     const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
     function showTab(activeTab) {
