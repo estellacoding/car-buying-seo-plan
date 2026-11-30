@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>購車教學品牌 關鍵字地圖與文章規劃</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #1a2f5a;
+      --blue: #2d4a7a;
+      --green: #226748;
+      --ink: #23354b;
+      --muted: #536579;
+      --line: #d9e1eb;
+      --tint: #f1f5fa;
+      --paper: #fff;
+      --accent: #ad3e43;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f4f6fa;
+      color: var(--ink);
+      font: 1rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+    .wrap { width: min(100% - 4rem, 74rem); margin-inline: auto; }
+    .masthead {
+      padding: 1.85rem 0;
+      color: white;
+      background: linear-gradient(120deg, var(--navy), var(--blue));
+    }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1 { font-size: clamp(1.3rem, 2.5vw, 1.8rem); line-height: 1.4; letter-spacing: .02em; }
+    h2 { font-size: clamp(1.16rem, 2vw, 1.4rem); line-height: 1.45; color: var(--navy); }
+    .navigation { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }
+    .tabs { display: flex; align-items: stretch; gap: .4rem; }
+    .tabs a {
+      display: grid;
+      place-items: center;
+      min-height: 3.3rem;
+      padding: .7rem 1.1rem;
+      border-bottom: 3px solid transparent;
+      color: var(--muted);
+      font-size: .96rem;
+      font-weight: 550;
+      text-decoration: none;
+    }
+    .tabs a[aria-selected="true"] { border-bottom-color: var(--blue); color: var(--navy); font-weight: 750; }
+    .tabs a:hover { background: var(--tint); color: var(--navy); }
+    :focus-visible { outline: 3px solid #1565b7; outline-offset: 3px; }
+    .tabs a:focus-visible { outline-offset: -4px; }
+    main { padding-block: 1.75rem 2.25rem; }
+    [role="tabpanel"] { scroll-margin-top: 4.3rem; }
+    [hidden] { display: none !important; }
+    .section-head { padding-bottom: .7rem; border-bottom: 2px solid var(--line); margin-bottom: 1.05rem; }
+    .goal-summary { margin: -.25rem 0 1.35rem; color: var(--muted); font-size: .94rem; }
+    .goal-summary strong { margin-inline-end: .7em; color: var(--navy); }
+    .clusters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+    .cluster, .plan-table-wrap, .map-box { background: var(--paper); border: 1px solid var(--line); border-radius: .75rem; }
+    .cluster, .plan-table-wrap { overflow: hidden; }
+    .cluster-head { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; padding: .75rem 1rem; color: white; background: var(--blue); }
+    .cluster.auction .cluster-head { background: var(--green); }
+    .cluster-head h3 { font-size: 1.05rem; line-height: 1.5; }
+    .cluster-head span { font-size: .83rem; white-space: nowrap; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th, td { padding: .6rem .85rem; text-align: left; border-bottom: 1px solid #e4eaf1; }
+    thead th { color: #40536b; background: #eaf0f7; font-size: .82rem; }
+    tbody tr:last-child > * { border-bottom: 0; }
+    tbody tr:nth-child(even) { background: #f8fafd; }
+    .keywords { font-size: .94rem; }
+    .keywords .keyword-col { width: 50%; }
+    .keywords .role-col { width: 18%; }
+    .keywords .volume-col { width: 32%; }
+    .keywords th[scope="row"] { font-weight: 500; }
+    .keywords th:nth-child(2), .keywords td:nth-child(2) { text-align: center; }
+    .keywords th:last-child, .keywords td:last-child { text-align: right; }
+    .keywords td:last-child, .row-no, .month { font-variant-numeric: tabular-nums; }
+    .term { display: inline-flex; align-items: baseline; gap: .45rem; }
+    .term.core-term { font-weight: 720; color: var(--navy); }
+    .row-no { flex: none; min-width: 1.4em; text-align: center; font-size: .76rem; color: #586d86; }
+    .marked { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: .22rem; }
+    .role { padding: .18em .55em; border-radius: 1rem; color: #254e80; background: #e1ebf7; font-size: .81rem; font-weight: 650; white-space: nowrap; }
+    .role.core { color: #fff; background: var(--green); }
+    .legend { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.15rem; margin-bottom: .8rem; color: var(--muted); font-size: .87rem; }
+    .legend span { display: inline-flex; align-items: center; gap: .4rem; }
+    .legend i { width: .75rem; height: .75rem; border-radius: 50%; }
+    .core-key { background: var(--blue); }
+    .tail-key { background: #eaf0f8; border: 1px solid #94adcd; }
+    .goal-key { background: #db9a39; }
+    .map-box { padding: .8rem; margin-bottom: 2rem; }
+    .diagram { position: relative; height: 25rem; max-width: 65rem; margin: 0 auto; }
+    .branches { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .branches path { stroke: #a4b8d0; stroke-width: 1.5; fill: none; }
+    .branches .goal-line { stroke: #bb8022; stroke-width: 2; stroke-dasharray: 5 4; }
+    .diagram-goal, .diagram-core { position: absolute; left: 50%; transform: translate(-50%, -50%); display: grid; align-content: center; justify-items: center; text-align: center; }
+    .diagram-goal { top: 9%; min-width: 13rem; padding: .45rem .85rem; border: 1px solid #c48930; border-radius: 2rem; background: #ffedc7; color: #583a0f; }
+    .diagram-core { top: 55%; width: 8.9rem; aspect-ratio: 1; border-radius: 50%; color: white; background: var(--blue); }
+    .diagram-goal small, .diagram-core small { font-size: .81rem; }
+    .diagram-goal strong, .diagram-core strong { font-size: 1rem; }
+    .tail-list { position: absolute; top: 13%; bottom: 4%; width: 25%; list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; justify-content: space-between; }
+    .tail-left { left: 2.5%; }
+    .tail-right { right: 2.5%; }
+    .tail-list li { padding: .32rem .45rem; border: 1px solid #b5c8df; border-radius: .5rem; text-align: center; font-size: .92rem; font-weight: 600; background: #eaf0f8; color: var(--navy); }
+    .tail-list .highlight { border: 2px solid var(--accent); padding-block: calc(.32rem - 1px); }
+    .plan-table { font-size: .91rem; line-height: 1.62; }
+    .plan-table thead th { color: white; background: var(--blue); }
+    .plan-table th, .plan-table td { padding: .75rem .65rem; vertical-align: top; overflow-wrap: anywhere; }
+    .plan-table .code { width: 5%; }
+    .plan-table .headline { width: 22%; }
+    .plan-table .primary { width: 13%; }
+    .plan-table .supporting { width: 16%; }
+    .plan-table .outline { width: 34%; }
+    .plan-table .schedule { width: 10%; }
+    .article-title { color: var(--navy); font-weight: 700; }
+    .outline-list { margin: 0; padding-left: 1.15em; }
+    .outline-list li + li { margin-top: .15em; }
+    .month { display: inline-block; padding: .12rem .55rem; color: #425570; background: #e9eef5; border-radius: .8rem; white-space: nowrap; font-size: .84rem; }
+    footer { padding: 1rem 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+    @media (max-width: 59rem) {
+      .wrap { width: min(100% - 2.5rem, 46rem); }
+      .clusters { grid-template-columns: 1fr; }
+      .plan-table-wrap { background: transparent; border: 0; border-radius: 0; overflow: visible; }
+      .plan-table, .plan-table tbody { display: block; width: 100%; }
+      .plan-table colgroup { display: none; }
+      .plan-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .plan-table tbody { display: grid; gap: .9rem; }
+      .plan-table tbody tr { display: grid; grid-template-columns: 1fr auto; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: .7rem; background: var(--paper); }
+      .plan-table tbody th, .plan-table tbody td { display: block; padding: .35rem 0; border: 0; grid-column: 1 / -1; }
+      .plan-table tbody td:first-child { grid-column: 1; grid-row: 1; font-weight: 700; color: var(--muted); }
+      .plan-table tbody td:last-child { grid-column: 2; grid-row: 1; text-align: right; }
+      .plan-table .article-title { border-bottom: 1px solid var(--line); margin-bottom: .25rem; font-size: 1.02rem; }
+      .plan-table td[data-label]::before { content: attr(data-label); display: block; margin-bottom: .12rem; font-size: .8rem; color: var(--muted); font-weight: 650; }
+    }
+    @media (max-width: 41rem) {
+      .wrap { width: calc(100% - 1.6rem); }
+      .masthead { padding-block: 1.25rem; }
+      .tabs { gap: .2rem; }
+      .tabs a { min-height: 3rem; padding: .6rem .45rem; font-size: .87rem; }
+      main { padding-block: 1.1rem 1.5rem; }
+      .goal-summary { font-size: .88rem; }
+      .goal-summary strong { display: block; }
+      .cluster-head { padding-inline: .75rem; }
+      .keywords { font-size: .89rem; }
+      .keywords th, .keywords td { padding: .55rem .4rem; }
+      .term { gap: .18rem; }
+      .row-no { min-width: 1.2em; }
+      .map-box { padding: .8rem; }
+      .diagram { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem .5rem; height: auto; }
+      .branches { display: none; }
+      .diagram-goal, .diagram-core, .tail-list { position: static; transform: none; }
+      .diagram-goal, .diagram-core { grid-column: 1 / -1; justify-self: center; }
+      .diagram-core { width: auto; aspect-ratio: auto; border-radius: .65rem; padding: .4rem 1.2rem; }
+      .tail-list { display: grid; grid-template-rows: repeat(7, 1fr); width: auto; gap: .45rem; }
+      .tail-list li { display: grid; place-items: center; padding: .32rem .15rem; font-size: .86rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap"><h1>購車教學品牌 關鍵字地圖與文章規劃</h1></div>
+  </header>
+  <nav class="navigation" aria-label="報告導覽">
+    <div class="wrap tabs" role="tablist" aria-label="規劃分頁">
+      <a id="keywords-tab" href="#keyword-map" role="tab" aria-selected="true" aria-controls="keyword-map">關鍵字地圖</a>
+      <a id="plan-tab" href="#article-plan" role="tab" aria-selected="false" aria-controls="article-plan">買中古車注意事項｜文章規劃</a>
+    </div>
+  </nav>
+  <main class="wrap">
+    <section id="keyword-map" role="tabpanel" aria-labelledby="keywords-tab" tabindex="0">
+      <h2 class="section-head">30 組定案關鍵字地圖</h2>
+      <p class="goal-summary"><strong>購車教學品牌的轉換目標</strong>引導讀者報名線上購車講座。</p>
+      <div class="clusters">
+        <section class="cluster checklist" aria-labelledby="checklist-heading">
+          <div class="cluster-head"><h3 id="checklist-heading">買中古車注意事項</h3><span>核心 1＋長尾 14</span></div>
+          <table class="keywords" aria-labelledby="checklist-heading">
+            <colgroup><col class="keyword-col"><col class="role-col"><col class="volume-col"></colgroup>
+            <thead><tr><th scope="col">關鍵字</th><th scope="col">角色</th><th scope="col">推估平均月搜尋量</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="term core-term"><span class="row-no" aria-hidden="true">1</span><span>買中古車注意事項</span></span></th><td><span class="role core">核心</span></td><td>330</td></tr>
+              <tr><th scope="row"><span class="term"><span class="row-no" aria-hidden="true">2</span><span>買中古車流程</span></span></th><td><span class="role">長尾</span></td><td>220</td></tr>
+              <tr><th scope="row"><span class="term"><span class="row-no" aria-hidden="true">3</span><span>中古車詐騙</span></span></th><td><span class="role">長尾</span></td><td>50</td></tr>
+              <tr><th scope="row"><span class="term"><span class="row-no" aria-hidden="true">4</span><span>新手買車注意事項</span></span></th><td><span class="role">長尾</span></td><td>40</td></tr>
+              <tr><th scope="row"><span class="term"><span class="row-no" aria-hidden="true">5</span><span>中古車怎麼挑</span></span></th><td><span class="role">長尾</span></td><td>30</td></tr>
+              <tr><th scope="row"><span class="term"><span class="row-no" aria-hidden="true">6</span><span>買中古車檢查</span></span></th><td><span class="role">長尾</span></td><td>20</td></tr>
+              <tr><th scope="row"><span class="term"><span class="row-no" aria-hidden="true">7</span><span>中古車陷阱</span></span></th><td><span class="role">長尾</span></td><td>20</td></tr>
+              <tr><th scope="row"><span class="term"><span class="row-no" aria-hidden="true">8</span><span>買中古車過戶</span></span></th><td><span class="role">長尾</span></td><td>20</td></tr>
+              <tr><th scope="row"><span class="term"><span class="row-no" aria-hidden="true">9</span><span>買中古車訂金</span></span></th><td><span class="role">長尾</span></td><td>20</td></tr>
+              <tr><th scope="row"><span class="term"><span class="row-no" aria-hidden="true">10</span><span class="marked">買中古車貸款試算</span></span></th><td><span class="role">長尾</span></td><td>10</td></tr>
+              <tr><th scope="row"><span class="term"><span class="row-no" aria-hidden="true">11</span><span class="marked">買中古車鑑定報告</span></span></th><td><span class="role">長尾</span></td><td>10</td></tr>
+              <tr><th scope="row"><span class="term"><span class="row-no" aria-hidden="true">12</span><span>買中古車議價</span></span></th><td><span class="role">長尾</span></td><td>10</td></tr>
+              <tr><th scope="row"><span class="term"><span class="row-no" aria-hidden="true">13</span><span>買中古車保固</span></span></th><td><span class="role">長尾</span></td><td>10</td></tr>
+              <tr><th scope="row"><span class="term"><span class="row-no" aria-hidden="true">14</span><span>中古車泡水車怎麼看</span></span></th><td><span class="role">長尾</span></td><td>10</td></tr>
+              <tr><th scope="row"><span class="term"><span class="row-no" aria-hidden="true">15</span><span>中古車里程數造假</span></span></th><td><span class="role">長尾</span></td><td>10</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="cluster auction" aria-labelledby="auction-heading">
+          <div class="cluster-head"><h3 id="auction-heading">代標車</h3><span>核心 1＋長尾 14</span></div>
+          <table class="keywords" aria-labelledby="auction-heading">
+            <colgroup><col class="keyword-col"><col class="role-col"><col class="volume-col"></colgroup>
+            <thead><tr><th scope="col">關鍵字</th><th scope="col">角色</th><th scope="col">推估平均月搜尋量</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="term core-term"><span class="row-no" aria-hidden="true">1</span><span>代標車</span></span></th><td><span class="role core">核心</span></td><td>120</td></tr>
+              <tr><th scope="row"><span class="term"><span class="row-no" aria-hidden="true">2</span><span class="marked">為什麼代標車這麼便宜</span></span></th><td><span class="role">長尾</span></td><td>80</td></tr>
+              <tr><th scope="row"><span class="term"><span class="row-no" aria-hidden="true">3</span><span>代標車網站</span></span></th><td><span class="role">長尾</span></td><td>60</td></tr>
+              <tr><th scope="row"><span class="term"><span class="row-no" aria-hidden="true">4</span><span>代標車陷阱</span></span></th><td><span class="role">長尾</span></td><td>40</td></tr>
+              <tr><th scope="row"><span class="term"><span class="row-no" aria-hidden="true">5</span><span>代標車商推薦</span></span></th><td><span class="role">長尾</span></td><td>30</td></tr>
+              <tr><th scope="row"><span class="term"><span class="row-no" aria-hidden="true">6</span><span>代標車是什麼</span></span></th><td><span class="role">長尾</span></td><td>20</td></tr>
+              <tr><th scope="row"><span class="term"><span class="row-no" aria-hidden="true">7</span><span>代標車費用</span></span></th><td><span class="role">長尾</span></td><td>20</td></tr>
+              <tr><th scope="row"><span class="term"><span class="row-no" aria-hidden="true">8</span><span>代標車詐騙</span></span></th><td><span class="role">長尾</span></td><td>20</td></tr>
+              <tr><th scope="row"><span class="term"><span class="row-no" aria-hidden="true">9</span><span>代標車風險</span></span></th><td><span class="role">長尾</span></td><td>20</td></tr>
+              <tr><th scope="row"><span class="term"><span class="row-no" aria-hidden="true">10</span><span>代標車ptt</span></span></th><td><span class="role">長尾</span></td><td>20</td></tr>
+              <tr><th scope="row"><span class="term"><span class="row-no" aria-hidden="true">11</span><span>代標車流程</span></span></th><td><span class="role">長尾</span></td><td>10</td></tr>
+              <tr><th scope="row"><span class="term"><span class="row-no" aria-hidden="true">12</span><span>代標車合法嗎</span></span></th><td><span class="role">長尾</span></td><td>10</td></tr>
+              <tr><th scope="row"><span class="term"><span class="row-no" aria-hidden="true">13</span><span>代標車可以退嗎</span></span></th><td><span class="role">長尾</span></td><td>10</td></tr>
+              <tr><th scope="row"><span class="term"><span class="row-no" aria-hidden="true">14</span><span>代標車價格</span></span></th><td><span class="role">長尾</span></td><td>10</td></tr>
+              <tr><th scope="row"><span class="term"><span class="row-no" aria-hidden="true">15</span><span>代標車注意事項</span></span></th><td><span class="role">長尾</span></td><td>10</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </section>
+    <section id="article-plan" role="tabpanel" aria-labelledby="plan-tab" tabindex="0">
+      <h2 class="section-head" id="map-heading">買中古車注意事項｜關鍵字地圖</h2>
+      <div class="legend"><span><i class="core-key" aria-hidden="true"></i>核心字</span><span><i class="tail-key" aria-hidden="true"></i>長尾字</span><span><i class="goal-key" aria-hidden="true"></i>轉換目標</span></div>
+      <figure class="map-box" aria-labelledby="map-heading">
+        <div class="diagram">
+          <svg class="branches" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M500 220 L270 69"/>
+            <path d="M500 220 L270 119"/>
+            <path d="M500 220 L270 169"/>
+            <path d="M500 220 L270 219"/>
+            <path d="M500 220 L270 269"/>
+            <path d="M500 220 L270 319"/>
+            <path d="M500 220 L270 369"/>
+            <path d="M500 220 L730 69"/>
+            <path d="M500 220 L730 119"/>
+            <path d="M500 220 L730 169"/>
+            <path d="M500 220 L730 219"/>
+            <path d="M500 220 L730 269"/>
+            <path d="M500 220 L730 319"/>
+            <path d="M500 220 L730 369"/>
+            <path class="goal-line" d="M500 220 V38"/>
+          </svg>
+          <div class="diagram-goal"><small>購車教學品牌的轉換目標</small><strong>線上講座報名</strong></div>
+          <div class="diagram-core"><small>核心字</small><strong>買中古車注意事項</strong></div>
+          <ul class="tail-list tail-left" aria-label="長尾關鍵字">
+            <li>買中古車流程</li>
+            <li>中古車詐騙</li>
+            <li>新手買車注意事項</li>
+            <li>中古車怎麼挑</li>
+            <li>買中古車檢查</li>
+            <li>中古車陷阱</li>
+            <li>買中古車過戶</li>
+          </ul>
+          <ul class="tail-list tail-right" aria-label="長尾關鍵字">
+            <li>買中古車訂金</li>
+            <li class="highlight">買中古車貸款試算</li>
+            <li class="highlight">買中古車鑑定報告</li>
+            <li>買中古車議價</li>
+            <li>買中古車保固</li>
+            <li>中古車泡水車怎麼看</li>
+            <li>中古車里程數造假</li>
+          </ul>
+        </div>
+      </figure>
+      <h2 class="section-head" id="plan-heading">買中古車注意事項｜10 篇文章規劃</h2>
+      <div class="plan-table-wrap">
+        <table class="plan-table" aria-labelledby="plan-heading">
+          <colgroup><col class="code"><col class="headline"><col class="primary"><col class="supporting"><col class="outline"><col class="schedule"></colgroup>
+          <thead>
+            <tr><th scope="col">編號</th><th scope="col">文章標題</th><th scope="col">主關鍵字</th><th scope="col">輔助關鍵字</th><th scope="col">大綱（H2）</th><th scope="col">預計發布月份</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>A1</td>
+              <th scope="row" class="article-title">買中古車注意事項總整理：新手第一次買車完整指南</th>
+              <td data-label="主關鍵字">買中古車注意事項</td>
+              <td data-label="輔助關鍵字">新手買車注意事項、第一次買中古車、中古車購買注意事項</td>
+              <td data-label="大綱（H2）"><ul class="outline-list">
+                <li>買中古車前要準備什麼</li>
+                <li>新手最常踩的購車地雷</li>
+                <li>看車現場必確認的重點</li>
+                <li>第一次買中古車的完整checklist</li>
+                <li>常見問題FAQ</li>
+              </ul></td>
+              <td><span class="month">第2月</span></td>
+            </tr>
+            <tr>
+              <td>A2</td>
+              <th scope="row" class="article-title">買中古車流程SOP：訂金、過戶手續一次搞懂</th>
+              <td data-label="主關鍵字">買中古車流程</td>
+              <td data-label="輔助關鍵字">買中古車過戶、買中古車訂金</td>
+              <td data-label="大綱（H2）"><ul class="outline-list">
+                <li>買中古車完整流程6步驟</li>
+                <li>訂金該付多少才安全</li>
+                <li>過戶手續與所需文件</li>
+                <li>車商 vs 私人交易的流程差異</li>
+                <li>交車前最後確認清單</li>
+              </ul></td>
+              <td><span class="month">第2月</span></td>
+            </tr>
+            <tr>
+              <td>A3</td>
+              <th scope="row" class="article-title">中古車詐騙與陷阱大公開：這些手法要避開</th>
+              <td data-label="主關鍵字">中古車詐騙</td>
+              <td data-label="輔助關鍵字">中古車陷阱、買中古車注意事項ptt</td>
+              <td data-label="大綱（H2）"><ul class="outline-list">
+                <li>常見中古車詐騙手法整理</li>
+                <li>車商話術陷阱怎麼辨識</li>
+                <li>ptt網友分享的真實案例</li>
+                <li>遇到詐騙該怎麼申訴求償</li>
+                <li>交易前的自保三步驟</li>
+              </ul></td>
+              <td><span class="month">第3月</span></td>
+            </tr>
+            <tr>
+              <td>A4</td>
+              <th scope="row" class="article-title">中古車怎麼挑？車型選購與網友經驗整理</th>
+              <td data-label="主關鍵字">中古車怎麼挑</td>
+              <td data-label="輔助關鍵字">買中古車注意事項dcard</td>
+              <td data-label="大綱（H2）"><ul class="outline-list">
+                <li>依用途挑車型（通勤／家庭／商用）</li>
+                <li>年份與里程數怎麼抓才划算</li>
+                <li>dcard網友的挑車經驗談</li>
+                <li>挑車前的預算規劃</li>
+                <li>現場看車的檢查重點</li>
+              </ul></td>
+              <td><span class="month">第3月</span></td>
+            </tr>
+            <tr>
+              <td>A5</td>
+              <th scope="row" class="article-title">買中古車檢查清單：驗車重點項目一次看</th>
+              <td data-label="主關鍵字">買中古車檢查</td>
+              <td data-label="輔助關鍵字">買中古車鑑定報告</td>
+              <td data-label="大綱（H2）"><ul class="outline-list">
+                <li>看車現場必檢查的項目</li>
+                <li>鑑定報告該找誰做、費用行情</li>
+                <li>引擎、底盤、內裝檢查重點</li>
+                <li>鑑定報告怎麼看、常見糾紛處理</li>
+                <li>檢查checklist下載</li>
+              </ul></td>
+              <td><span class="month">第4月</span></td>
+            </tr>
+            <tr>
+              <td>A6</td>
+              <th scope="row" class="article-title">買中古車貸款試算全攻略：利率、月付金與常見陷阱</th>
+              <td data-label="主關鍵字">買中古車貸款試算</td>
+              <td data-label="輔助關鍵字">買中古車車貸試算</td>
+              <td data-label="大綱（H2）"><ul class="outline-list">
+                <li>中古車貸款和新車貸款差在哪</li>
+                <li>貸款試算前要準備的資料</li>
+                <li>利率、期數、月付金怎麼算</li>
+                <li>中古車貸款常見陷阱與話術</li>
+                <li>試算後簽約前的確認清單</li>
+              </ul></td>
+              <td><span class="month">第4月</span></td>
+            </tr>
+            <tr>
+              <td>A7</td>
+              <th scope="row" class="article-title">中古車泡水車怎麼看？事故車辨識全攻略</th>
+              <td data-label="主關鍵字">中古車泡水車怎麼看</td>
+              <td data-label="輔助關鍵字">中古車事故車怎麼看</td>
+              <td data-label="大綱（H2）"><ul class="outline-list">
+                <li>泡水車常見特徵與檢查方式</li>
+                <li>事故車鈑金與底盤怎麼看</li>
+                <li>從內裝細節抓出問題車</li>
+                <li>泡水車事故車的求償管道</li>
+                <li>避開問題車的checklist</li>
+              </ul></td>
+              <td><span class="month">第5月</span></td>
+            </tr>
+            <tr>
+              <td>A8</td>
+              <th scope="row" class="article-title">中古車里程數造假怎麼抓？鑑定方法解析</th>
+              <td data-label="主關鍵字">中古車里程數造假</td>
+              <td data-label="輔助關鍵字">買中古車鑑定</td>
+              <td data-label="大綱（H2）"><ul class="outline-list">
+                <li>里程數造假常見手法</li>
+                <li>怎麼從行照與保養紀錄比對</li>
+                <li>第三方鑑定服務怎麼找</li>
+                <li>發現造假後的求償管道</li>
+                <li>買車前的鑑定checklist</li>
+              </ul></td>
+              <td><span class="month">第5月</span></td>
+            </tr>
+            <tr>
+              <td>A9</td>
+              <th scope="row" class="article-title">買中古車議價技巧：怎麼殺價不吃虧</th>
+              <td data-label="主關鍵字">買中古車議價</td>
+              <td data-label="輔助關鍵字">買車議價</td>
+              <td data-label="大綱（H2）"><ul class="outline-list">
+                <li>議價前該做的行情功課</li>
+                <li>現場議價的實用話術</li>
+                <li>車商常見的加價陷阱</li>
+                <li>議價時該堅持的底線</li>
+                <li>議價成功案例分享</li>
+              </ul></td>
+              <td><span class="month">第6月</span></td>
+            </tr>
+            <tr>
+              <td>A10</td>
+              <th scope="row" class="article-title">買中古車保固怎麼談？保證書與履約保證重點</th>
+              <td data-label="主關鍵字">買中古車保固</td>
+              <td data-label="輔助關鍵字">中古車保證書、買中古車履約保證</td>
+              <td data-label="大綱（H2）"><ul class="outline-list">
+                <li>中古車保固常見範圍與期限</li>
+                <li>履約保證怎麼簽才有保障</li>
+                <li>保證書該注意哪些條款</li>
+                <li>保固糾紛實際案例</li>
+                <li>談保固的議價話術</li>
+              </ul></td>
+              <td><span class="month">第6月</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">月搜尋量為台灣繁體中文市場的推估值。文章上線後，可用 Google Search Console 追蹤實際曝光與點擊。</div></footer>
+  <script>
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    function showTab(activeTab) {
+      for (const tab of tabs) {
+        const active = tab === activeTab;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+      }
+    }
+    function readLocation() {
+      showTab(tabs.find(tab => tab.hash === location.hash) || tabs[0]);
+    }
+    function navigate(tab) {
+      if (location.hash !== tab.hash) history.pushState(null, '', tab.hash);
+      showTab(tab);
+      window.scrollTo(0, 0);
+    }
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        navigate(tab);
+      });
+      tab.addEventListener('keydown', event => {
+        let next;
+        switch (event.key) {
+          case 'ArrowRight': next = (index + 1) % tabs.length; break;
+          case 'ArrowLeft': next = (index - 1 + tabs.length) % tabs.length; break;
+          case 'Home': next = 0; break;
+          case 'End': next = tabs.length - 1; break;
+          case ' ': next = index; break;
+          default: return;
+        }
+        event.preventDefault();
+        tabs[next].focus();
+        navigate(tabs[next]);
+      });
+    });
+    window.addEventListener('popstate', readLocation);
+    window.addEventListener('hashchange', readLocation);
+    readLocation();
+  </script>
+</body>
+</html>
