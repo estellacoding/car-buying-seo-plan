@@ -96,7 +96,8 @@
     .diagram-goal { top: 9%; min-width: 13rem; padding: .45rem .85rem; border: 1px solid #c48930; border-radius: 2rem; background: #ffedc7; color: #583a0f; }
     .diagram-core { top: 55%; width: 8.9rem; aspect-ratio: 1; border-radius: 50%; color: white; background: var(--blue); }
     .diagram-goal small, .diagram-core small { font-size: .81rem; }
-    .diagram-goal strong, .diagram-core strong { font-size: 1rem; }
+    .diagram-goal strong { font-size: 1rem; }
+    .diagram-core strong { font-size: .875rem; }
     .tail-list { position: absolute; top: 13%; bottom: 4%; width: 25%; list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; justify-content: space-between; }
     .tail-left { left: 2.5%; }
     .tail-right { right: 2.5%; }
@@ -158,13 +159,13 @@
   </header>
   <nav class="navigation" aria-label="報告導覽">
     <div class="wrap tabs" role="tablist" aria-label="規劃分頁">
-      <a id="keywords-tab" href="#keyword-map" role="tab" aria-selected="true" aria-controls="keyword-map">關鍵字地圖</a>
+      <a id="keywords-tab" href="#keyword-map" role="tab" aria-selected="true" aria-controls="keyword-map">規劃關鍵字</a>
       <a id="plan-tab" href="#article-plan" role="tab" aria-selected="false" aria-controls="article-plan">買中古車注意事項｜文章規劃</a>
     </div>
   </nav>
   <main class="wrap">
     <section id="keyword-map" role="tabpanel" aria-labelledby="keywords-tab" tabindex="0">
-      <h2 class="section-head">30 組定案關鍵字地圖</h2>
+      <h2 class="section-head">規劃關鍵字</h2>
       <div class="clusters">
         <section class="cluster checklist" aria-labelledby="checklist-heading">
           <div class="cluster-head"><h3 id="checklist-heading">買中古車注意事項</h3><span>核心 1＋長尾 14</span></div>
@@ -238,7 +239,7 @@
             <path d="M500 220 L730 369"/>
             <path class="goal-line" d="M500 220 V38"/>
           </svg>
-          <div class="diagram-goal"><small>Lead</small><strong>線上講座報名</strong></div>
+          <div class="diagram-goal"><small>購車教學品牌的轉換目標</small><strong>Lead</strong></div>
           <div class="diagram-core"><small>核心字</small><strong>買中古車注意事項</strong></div>
           <ul class="tail-list tail-left" aria-label="長尾關鍵字">
             <li>買中古車流程</li>
